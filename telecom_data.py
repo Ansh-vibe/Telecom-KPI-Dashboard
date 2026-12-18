@@ -1,6 +1,8 @@
 import pandas as pd
 import random
 
+random.seed(42)  # reproducible synthetic dataset
+
 # Step 1: Define regions and technologies
 regions = ["North", "South", "East", "West"]
 technologies = ["4G LTE", "5G NR"]
@@ -14,11 +16,11 @@ for i in range(500):
         "Region": random.choice(regions),
         "Site_ID": f"SITE-{random.randint(1,100):03d}",
         "Technology": random.choice(technologies),
-        "Latency_ms": round(random.uniform(10,150),2),
+        "Latency_ms": round(random.uniform(10,80),2),
         "Throughput_Mbps": round(random.uniform(10,150),2),
-        "Packet_Loss_Percent": round(random.uniform(0,8),2),
-        "Availability_Percent": round(random.uniform(90,100),2),
-        "Call_Drop_Rate_Percent": round(random.uniform(0,10),2),
+        "Packet_Loss_Percent": round(random.uniform(0,3),2),
+        "Availability_Percent": round(random.uniform(97,100),2),
+        "Call_Drop_Rate_Percent": round(random.uniform(0,4),2),
         "Traffic_GB": round(random.uniform(50,1000),2)
     })
 
